@@ -1,0 +1,7 @@
+{
+  "name": "checkpoint-check",
+  "owner": { "name": "cayleb-james2008" },
+  "plugins": [
+    { "name": "checkpoint-check", "source": "./", "description": "Small indicator above the prompt on next-checkpoint sessions" }
+  ]
+}

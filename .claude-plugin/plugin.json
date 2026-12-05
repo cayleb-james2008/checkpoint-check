@@ -1,0 +1,8 @@
+{
+  "name": "checkpoint-check",
+  "version": "0.1.0",
+  "description": "Small indicator above the prompt when a session is on a next checkpoint, read from Claude Code's undocumented atis transcript marker.",
+  "author": { "name": "cayleb-james2008" },
+  "license": "MIT",
+  "types": "./types/index.d.ts"
+}
