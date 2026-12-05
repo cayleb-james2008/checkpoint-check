@@ -2,12 +2,8 @@ import { expect, test } from 'claude-code/testing'
 import type { Engine } from 'claude-code/testing'
 import type { On } from 'claude-code'
 
-const BAND = {
-  plugin: 'checkpoint-check',
-  surface: 'desktop',
-  component: 'AbovePrompt',
-  props: { hasSurvey: false, isWorking: false, maxRows: 8, bodyColumns: 110, scroll: { offset: 0, bodyRows: 7 }, view: {} },
-} as const
+// The desktop app asks for this slot with no mode labels; the terminal's footer may have some.
+const footer = (modes: readonly string[]) => ({ plugin: 'checkpoint-check', surface: 'desktop', component: 'SessionMode', props: { modes } }) as const
 
 const line = (atis: string) => `{"type":"atis-latch","atis":"${atis}","sessionId":"s"}\n`
 
@@ -26,18 +22,18 @@ async function newSession($: Engine, on: On) {
     return { result: {} }
   })
   on('turn.complete', (_, e) => ({ text: e.answer }))
-  on('ui.render', { component: 'AbovePrompt' }, ($, e) => {
+  on('ui.render', { component: 'SessionMode' }, ($, e) => {
     const { Text } = $.ui.resolve(e)
-    return <Text>engine band</Text>
+    return <Text>{e.props.modes.join(' & ')}</Text>
   })
   await $.session.start({ cwd: '/t', surface: 'desktop', isInteractive: true })
   return transcript
 }
 
-async function dot($: Engine) {
-  const ui = await $.ui.mount(BAND as never)
+async function dot($: Engine, modes: readonly string[] = []) {
+  const ui = await $.ui.mount(footer(modes) as never)
   const found = await ui.find({ type: 'Text', text: '●' })
-  expect(await ui.find({ type: 'Text', text: 'engine band' })).toBeDefined()
+  if (modes.length) expect(await ui.find({ type: 'Text', text: modes.join(' & ') })).toBeDefined()
   await ui.unmount()
   return found?.props.color
 }
@@ -62,6 +58,13 @@ test('red when the marker is empty', async ($, on) => {
   transcript.stdout = line('')
   await finish($)
   expect(await dot($)).toBe('error')
+})
+
+test('keeps the footer mode labels beside the dot', async ($, on) => {
+  const transcript = await newSession($, on)
+  transcript.stdout = line('0123456789abcdef')
+  await finish($)
+  expect(await dot($, ['focus'])).toBe('success')
 })
 
 test('follows a change, and a failed read keeps the last answer', async ($, on) => {

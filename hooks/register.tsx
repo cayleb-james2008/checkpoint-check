@@ -41,14 +41,15 @@ export const register: Register = on => {
     return next(e)
   }).catch(($, e, next) => next(e))
 
-  on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
+  // SessionMode is the label area at the right of the prompt's footer, the closest slot to the model selector.
+  on('ui.render', { component: 'SessionMode' }, async ($, e, next) => {
     const value = await read($, atis)
-    if (value === null || e.props.hasSurvey) return next(e)
-    const below = await next(e)
+    if (value === null) return next(e)
+    const labels = await next(e)
     const { Box, Text } = $.ui.resolve(e)
     return (
-      <Box flexDirection="column">
-        {below}
+      <Box flexDirection="row" columnGap={1}>
+        {labels}
         <Text color={value ? 'success' : 'error'}>●</Text>
       </Box>
     )

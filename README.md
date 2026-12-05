@@ -1,6 +1,6 @@
 # checkpoint-check
 
-A Claude Code mod that puts a dot above the prompt: green when your session carries a marker that community testers link to an unreleased test model, red when the marker is empty.
+A Claude Code mod that puts a dot in the prompt footer: green when your session carries a marker that community testers link to an unreleased test model, red when the marker is empty.
 
 ## Install
 

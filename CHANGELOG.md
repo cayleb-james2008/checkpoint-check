@@ -2,6 +2,12 @@
 
 All notable changes to this project are recorded here, following Keep a Changelog and Semantic Versioning.
 
+## [0.1.2] - 2026-12-05
+
+### Changed
+
+- The dot moved from above the prompt to the right side of the prompt footer, closer to the model selector in the desktop app.
+
 ## [0.1.1] - 2026-12-05
 
 ### Changed

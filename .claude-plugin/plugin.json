@@ -1,7 +1,7 @@
 {
   "name": "checkpoint-check",
-  "version": "0.1.1",
-  "description": "Green or red dot above the prompt: is this session on a next checkpoint, read from Claude Code's undocumented atis transcript marker.",
+  "version": "0.1.2",
+  "description": "Green or red dot in the prompt footer: is this session on a next checkpoint, read from Claude Code's undocumented atis transcript marker.",
   "author": { "name": "cayleb-james2008" },
   "license": "MIT",
   "types": "./types/index.d.ts"
