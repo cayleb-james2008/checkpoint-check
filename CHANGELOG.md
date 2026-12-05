@@ -2,6 +2,16 @@
 
 All notable changes to this project are recorded here, following Keep a Changelog and Semantic Versioning.
 
+## [0.1.1] - 2026-12-05
+
+### Changed
+
+- The indicator is now a single dot: green for a marker with a value, red for an empty one.
+
+### Fixed
+
+- In a new session nothing showed until the first reply finished. The mod now also looks at tool calls until it has an answer.
+
 ## [0.1.0] - 2026-12-05
 
 ### Added

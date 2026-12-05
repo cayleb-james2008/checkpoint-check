@@ -1,7 +1,7 @@
 declare module 'claude-code' {
   interface PluginState {
-    'checkpoint-check': { marker: string }
+    'checkpoint-check': { atis: string | null }
   }
 }
 
-export type CheckpointMarker = string
+export type CheckpointMarker = string | null
