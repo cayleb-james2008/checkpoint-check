@@ -1,22 +1,42 @@
 # checkpoint-check
 
-A Claude Code mod that puts a dot in the prompt footer: green when your session carries a marker that community testers link to an unreleased test model, red when the marker is empty.
+**Claude Code mod that puts a green or red dot in your prompt footer when a session carries the community-linked next-checkpoint marker.**
+
+v0.1.2 &nbsp;·&nbsp; Claude Code &amp; Desktop mod &nbsp;·&nbsp; zero network requests &nbsp;·&nbsp; [install guide](INSTALL.md) &nbsp;·&nbsp; [changelog](CHANGELOG.md) &nbsp;·&nbsp; MIT
+
+Reads the local session transcript with `grep` for `atis-latch` entries: green when the marker carries a value, red when empty, hidden until a line appears. Not affiliated with Anthropic.
 
 ## Install
 
-At the prompt of a terminal session:
+**Send this repo to your agent:**
 
-```
-/plugin install checkpoint-check --marketplace cayleb-james2008/checkpoint-check
-```
-
-From a shell:
-
-```
-claude plugin install checkpoint-check --marketplace cayleb-james2008/checkpoint-check
+```text
+Install checkpoint-check from https://github.com/cayleb-james2008/checkpoint-check
 ```
 
-In the desktop app, where `/plugin` does not run: click + next to the prompt box, then Plugins, Add marketplace with `cayleb-james2008/checkpoint-check`, then Add plugin.
+Agents follow [INSTALL.md](INSTALL.md) to register the marketplace and install the plugin.
+
+**Or install yourself:**
+
+- **From a shell:**
+
+  ```sh
+  claude plugin marketplace add cayleb-james2008/checkpoint-check
+  claude plugin install checkpoint-check@checkpoint-check
+  ```
+
+- **Inside a Claude Code prompt:**
+
+  ```text
+  /plugin install checkpoint-check --marketplace cayleb-james2008/checkpoint-check
+  ```
+
+<details>
+<summary>Claude Desktop install</summary>
+
+In Claude Desktop, where `/plugin` does not run: click `+` next to the prompt box, choose **Plugins**, click **Add marketplace** with `cayleb-james2008/checkpoint-check`, and add `checkpoint-check`.
+
+</details>
 
 ## How it works
 
@@ -34,15 +54,15 @@ The mod makes no network requests and sends no prompts to a model.
 - The two states differ only by color.
 - Anthropic can change or remove the field at any time. The dot could then be missing or wrong.
 
-## Requirements
+## Requirements & development
 
-A Claude Code version that supports mods, plus `/bin/sh` and `grep`. Tested on Linux with Claude Code 2.1.334 and 2.1.337. Not tested on macOS. Windows is not supported.
+Requires a Claude Code version that supports mods, plus `/bin/sh` and `grep`. Tested on Linux with Claude Code 2.1.334 and 2.1.337. Not tested on macOS. Windows is not supported.
 
-## Development
-
-```
+```sh
 claude plugin validate .
 claude plugin test .
 ```
 
-This project is not affiliated with Anthropic.
+## License
+
+[MIT](LICENSE). Use it, fork it, ship it.
