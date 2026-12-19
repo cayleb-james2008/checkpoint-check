@@ -63,6 +63,8 @@ claude plugin validate .
 claude plugin test .
 ```
 
+The tests in `hooks/register.test.tsx` cover the no-dot, green, red, footer-label, change, failed-read and tool-call cases. CI runs both commands on every push and pull request. Agent notes and the repository layout are in [AGENTS.md](AGENTS.md).
+
 ## License
 
 [MIT](LICENSE). Use it, fork it, ship it.
