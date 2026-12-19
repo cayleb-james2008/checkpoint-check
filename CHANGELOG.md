@@ -2,6 +2,12 @@
 
 All notable changes to this project are recorded here, following Keep a Changelog and Semantic Versioning.
 
+## [Unreleased]
+
+### Added
+
+- `AGENTS.md` with the repository layout, commands and the shared repository standard.
+
 ## [0.1.2] - 2026-12-05
 
 ### Changed
@@ -23,3 +29,6 @@ All notable changes to this project are recorded here, following Keep a Changelo
 ### Added
 
 - Indicator above the prompt for sessions whose `atis` marker has a value.
+
+[Unreleased]: https://github.com/cayleb-james2008/checkpoint-check/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/cayleb-james2008/checkpoint-check/releases/tag/v0.1.2
